@@ -1,0 +1,235 @@
+{% extends 'store/base.html' %}
+{% load static %}
+
+{% block content %}
+
+
+<div class="container py-5">
+
+<div class="row">
+    <!-- الصورة الرئيسية + الصور المصغرة -->
+    <div class="col-md-6 text-center">
+        <!-- الصورة الرئيسية -->
+        {% if product.images.exists %}
+            <img id="mainImage" src="{{ product.images.first.image.url }}" 
+                 class="img-fluid rounded border mb-3" 
+                 style="max-height: 400px;width: 85%;">
+        {% else %}
+            <img id="mainImage" src="{% static 'images/default-product.jpg' %}" 
+                 class="img-fluid rounded border mb-3" 
+                 style="max-height: 400px;">
+                 
+        {% endif %}
+
+        <!-- الصور المصغرة أسفل الصورة الرئيسية -->
+        <div class="d-flex justify-content-center">
+            {% for image in product.images.all %}
+                <div class="mx-1">
+                    <img src="{{ image.image.url }}" 
+                         class="img-thumbnail small-thumb" 
+                         style="width: 70px; height: 70px; cursor: pointer;"
+                         onclick="document.getElementById('mainImage').src=this.src;">
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- تفاصيل المنتج -->
+    <div class="col-md-6">
+        <h2>{{ product.name }}</h2>
+        <h5 class="text-success">Price: ${{ product.price }}</h5>
+        <p class="text-muted"><strong>Description: </strong>{{ product.description }}</p>
+        <p><strong>Quantity Available: </strong>{{ product.quantity }}</p>
+        <p><strong>Category: </strong>{{ product.category.name }}</p>
+
+        <!-- التحكم في الكمية -->
+        <div class="input-group mb-3" style="max-width: 115px;">
+            <button class="btn btn-outline-secondary" type="button" style="padding: 9px; font-size: 20px;" onclick="updateQuantity(-1)">-</button>
+            <input type="text" id="quantityInput" class="form-control text-center" value="1">
+            <button class="btn btn-outline-secondary" type="button" style="padding: 9px; font-size: 20px;" onclick="updateQuantity(1)">+</button>
+        </div>
+
+        <!-- أزرار الإضافة -->
+        <div class="d-flex gap-2">
+            <!-- زر الإضافة إلى السلة -->
+            <form method="post" action="{% url 'add_to_cart' product.id %}">
+                {% csrf_token %}
+                <input type="hidden" name="quantity" id="cartQuantityInput" value="1">
+                <button type="submit" class="btn btn-primary">Add to Cart</button>
+            </form>
+
+            <!-- زر الإضافة إلى المفضلة -->
+            <form method="post" action="{% url 'add_to_wishlist' product.id %}">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-primary">
+                    <i class="fa fa-heart"></i> Wishlist
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- JavaScript للتحكم بالكمية -->
+<script>
+function updateQuantity(amount) {
+    let input = document.getElementById('quantityInput');
+    let cartInput = document.getElementById('cartQuantityInput');
+    let current = parseInt(input.value) || 1;
+    current = Math.max(1, current + amount); // لا تقل عن 1
+    input.value = current;
+    cartInput.value = current;
+}
+</script>
+
+   <!-- منتجات مشابهة -->
+<div class="untree_co-section product-section "  style="    padding: 0px;">
+  <div class="container">
+    <div class="row mt-5">
+      <div class="col-md-12">
+        <h4>منتجات مشابهة</h4>
+
+        <div class="row">
+          {% for similar in similar_products %}
+          <div class="col-12 col-md-4 col-lg-3 mb-5">
+            <div class="product-item">
+
+              {% if similar.images.exists %}
+              <img src="{{ similar.images.first.image.url }}" class="img-fluid product-thumbnail">
+              {% endif %}
+
+              <!-- أيقونة القلب -->
+              <button type="button"
+                      class="wishlist-btn position-absolute"
+                      data-product-id="{{ similar.id }}"
+                      style="top: 10px; right: 10px; z-index: 10; background: transparent; border: none; padding: 0;"
+                      title="أضف إلى المفضلة">
+                {% if request.user.is_authenticated %}
+                  {% if similar.id in wishlist_product_ids %}
+                    <i class="fas fa-heart text-danger" style="font-size: 20px;"></i>
+                  {% else %}
+                    <i class="far fa-heart" style="color: black; font-size: 20px;"></i>
+                  {% endif %}
+                {% endif %}
+              </button>
+
+              <!-- اسم المنتج -->
+              <h3 class="product-title">
+                <a href="{% url 'product_detail' similar.id %}">{{ similar.name }}</a>
+              </h3>
+
+              <!-- سعر المنتج -->
+              <strong class="product-price">${{ similar.price }}</strong>
+
+              <!-- أيقونة السلة -->
+              <span class="icon-cross"
+                    data-product-id="{{ similar.id }}"
+                    style="cursor:pointer; background:white; border:1px solid black; width:50px; height:50px; display:inline-flex; align-items:center; justify-content:center;">
+                {% if similar.id in cart_product_ids %}
+                  <img src="{% static 'images/delete-cart-item-icon.svg' %}" class="cart-icon" style="width:35px;height:35px;" title="حذف من السلة">
+                {% else %}
+                  <img src="{% static 'images/add-to-cart-icon.svg' %}" class="cart-icon" style="width:35px;height:35px;" title="أضف إلى السلة">
+                {% endif %}
+              </span>
+
+            </div>
+          </div>
+          {% empty %}
+          <p>لا توجد منتجات مشابهة.</p>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    <!-- التقييمات -->
+    <!-- Customer Reviews Section -->
+<div class="reviews-section mt-5 before-footer-section">
+    <h4 class="fw-bold border-bottom pb-2 mb-4">Customer Reviews</h4>
+
+    <!-- عرض التقييمات -->
+    {% if reviews %}
+        {% for review in reviews %}
+        <div class="review-item mb-4 p-3 border rounded shadow-sm bg-white">
+            <div class="d-flex justify-content-between align-items-center">
+                <strong>{{ review.customer.user.username }}</strong>
+                <small class="text-muted">{{ review.created_at|date:"M d, Y" }}</small>
+            </div>
+            <div class="text-warning">
+    {% for i in "12345" %}
+        {% if forloop.counter <= review.rating %}
+            <span style="color: #ffc107;">★</span>
+        {% else %}
+            <span style="color: #e4e5e9;">★</span>
+        {% endif %}
+    {% endfor %}
+</div>
+
+            <p class="mt-2">{{ review.comment }}</p>
+        </div>
+        {% endfor %}
+    {% else %}
+        <p class="text-muted">No reviews yet. Be the first to review!</p>
+    {% endif %}
+
+    <!-- إضافة تقييم جديد -->
+    {% if request.user.is_authenticated %}
+    <div class="add-review mt-5">
+        <h5 class="fw-bold">Add Your Review</h5>
+        <form method="post">
+            {% csrf_token %}
+            <div class="mb-3">
+    <label class="form-label d-block">Rating</label>
+    <div class="star-rating" style="font-size: 2rem; cursor: pointer;">
+        {% for i in "12345" %}
+            <input type="radio" id="star{{ i }}" name="rating" value="{{ i }}" style="display:none;">
+            <label for="star{{ i }}" style="color: #ccc;">★</label>
+        {% endfor %}
+    </div>
+</div>
+<script>
+document.addEventListener("DOMContentLoaded", function(){
+    const stars = document.querySelectorAll(".star-rating label");
+    stars.forEach((star, index) => {
+        star.addEventListener("click", function(){
+            stars.forEach((s, i) => {
+                s.style.color = i <= index ? "#ffc107" : "#ccc";
+            });
+        });
+    });
+});
+</script>
+
+            <div class="mb-3">
+                <label class="form-label">Comment</label>
+                <textarea name="comment" rows="3" class="form-control" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Submit Review</button>
+        </form>
+    </div>
+    {% else %}
+        <p class="mt-4"><a href="{% url 'login' %}" class="btn btn-outline-primary">Login to add a review</a></p>
+    {% endif %}
+</div>
+<style>
+  .reviews-section .review-item {
+    border-left: 4px solid #0d6efd;
+}
+.reviews-section .text-warning {
+    font-size: 1.2rem;
+}
+
+</style>
+
+
+
+
+            
+            
+      
+</div>
+
+	{% load static %}
+<script src="{% static 'js/cart-wishlist.js' %}"></script>
+
+{% endblock %}

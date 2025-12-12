@@ -1,0 +1,54 @@
+{% extends 'store/base.html' %}
+{% load static %}
+
+{% block content %}
+<style>
+.fixed-category-image {
+  height: 220px;
+  object-fit: cover;
+}
+
+</style>
+ <div class="container">
+      
+		<div class="row">
+				<div class="col-lg-4 mx-auto text-center intro-excerpt">
+					<h2 class="section-title">All Categories</h2>
+				</div>
+			</div>
+    </div>
+
+<div class="untree_co-section product-section before-footer-section">
+     <div class="container">
+      
+
+  <div class="row">
+    {% for category in categories %}
+      <div class="col-md-4 mb-4">
+        <div class="card h-100 shadow-sm">
+          {% if category.image %}
+            <img src="{{ category.image.url }}" class="card-img-top fixed-category-image" alt="{{ category.name }}" style="height: 220px; object-fit: cover;">
+
+          {% else %}
+            <img src="{% static 'images/default-category.png' %}" class="card-img-top fixed-category-image" alt="No image" style="height: 220px; object-fit: cover;">
+
+          {% endif %}
+          <div class="card-body">
+            <h5 class="card-title">{{ category.name }}</h5>
+            <p class="card-text">{{ category.description|default:"No description available." }}</p>
+            {% if category.subcategories.all %}
+              <p class="text-muted small">Subcategories: 
+                {% for sub in category.subcategories.all %}
+                  {{ sub.name }}{% if not forloop.last %}, {% endif %}
+                {% endfor %}
+              </p>
+            {% endif %}
+            <a href="{% url 'shop' %}?category={{ category.id }}" class="btn  btn-primary">Shop Now</a>
+          </div>
+        </div>
+      </div>
+    {% empty %}
+      <p class="text-center">No categories found.</p>
+    {% endfor %}
+  </div>
+{% endblock %}

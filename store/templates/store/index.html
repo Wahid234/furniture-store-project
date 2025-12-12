@@ -1,0 +1,262 @@
+{% extends 'store/base.html' %}
+{% load static %}
+<!-- https://www.mybobs.com/furniture/living-room/tv-stands-media-centers/p/20072600 -->
+{% block content %}
+<style>
+.shop-by-category .category-card {
+    transition: transform 0.3s ease;
+}
+.shop-by-category .category-card:hover {
+    transform: translateY(-8px);
+}
+.shop-by-category .category-img-wrapper {
+    width: auto;
+    height: 150px;
+    overflow: hidden;
+    border: 2px solid #ddd;
+    transition: border-color 0.3s ease;
+}
+.shop-by-category .category-card:hover .category-img-wrapper {
+    border-color: #333;
+}
+.shop-by-category .category-img-wrapper img {
+    width: 100%;
+    height: 100%;
+    /* object-fit: cover; */
+}
+.rounded-1 {
+  border-radius: 1.25rem !important;
+}
+
+</style>
+
+	<!-- Start Hero Section -->
+	<div class="hero">
+		<div class="container">
+			<div class="row justify-content-between">
+				<div class="col-lg-5">
+					<div class="intro-excerpt">
+						<h1>Explore & <span clsas="d-block">Shop</span></h1>
+						<p class="mb-4">Easily browse furniture, view your orders, manage your favorites, and get
+							personalized recommendations — all in one place.</p>
+						<p><a href="{% url 'shop' %}" class="btn btn-secondary me-2">Shop Now</a><a href="#"
+								class="btn btn-white-outline">Explore</a></p>
+					</div>
+				</div>
+				<div class="col-lg-7">
+					<div class="hero-img-wrap">
+						<img src="{% static 'images/couch.png' %}" class="img-fluid">
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<!-- End Hero Section -->
+	<!-- Start Shop by Category Section -->
+	<div class="shop-by-category py-5 bg-light">
+		<div class="container">
+			<!-- العنوان -->
+			<div class="row mb-5 text-center">
+				<div class="col-12">
+					<h2 class="fw-bold mb-3">Shop by Category</h2>
+					<p class="text-muted">Discover our curated furniture categories for every room in your home</p>
+				</div>
+			</div>
+
+			<!-- التصنيفات -->
+			<div class="row g-4 justify-content-center">
+				{% for cat in categories %}
+				<div class="col-6 col-md-4 col-lg-2">
+					<a href="{% url 'shop' %}?category={{ cat.id }}" class="category-card d-block text-center text-decoration-none">
+						<div class="category-img-wrapper rounded-1 shadow-sm mx-auto">
+							{% if cat.image %}
+								<img src="{{ cat.image.url }}" class="img-fluid rounded-1" alt="{{ cat.name }}">
+							{% else %}
+								<img src="{% static 'images/default-category.jpg' %}" class="img-fluid rounded-1" alt="{{ cat.name }}">
+							{% endif %}
+						</div>
+						<h6 class="mt-3 fw-bold text-dark">{{ cat.name }}</h6>
+					</a>
+				</div>
+				{% endfor %}
+			</div>
+		</div>
+	</div>
+	<!-- End Shop by Category Section -->
+
+
+	<!-- Start Product Section -->
+	<div class="product-section">
+		<div class="container">
+			<div class="row">
+				
+
+				<!-- Start Column 1 -->
+				<div class="col-md-12 col-lg-3 mb-5 mb-lg-0">
+					<h2 class="mb-4 section-title">Crafted with excellent material.</h2>
+					<p class="mb-4">Expertly crafted using premium-quality materials, each piece is designed to offer
+						durability, comfort, and timeless elegance — perfect for modern living. </p>
+					<p><a href="shop.html" class="btn">Explore</a></p>
+				</div>
+				<!-- End Column 1 -->
+				{% for product in featured_products %}
+<div class="col-12 col-md-4 col-lg-3 mb-5">
+    <div class="product-item">
+        
+        <!-- صورة المنتج -->
+        <img src="{{ product.images.first.image.url }}" class="img-fluid product-thumbnail" alt="{{ product.name }}">
+
+        <!-- أيقونة القلب (المفضلة) -->
+        <button type="button"
+            class="wishlist-btn position-absolute"
+            data-product-id="{{ product.id }}"
+            style="top: 10px; right: 10px; z-index: 10; background: transparent; border: none; padding: 0;"
+            title="أضف إلى المفضلة">
+            
+            {% if request.user.is_authenticated %}
+                {% if product.id in wishlist_product_ids %}
+                    <i class="fas fa-heart text-danger" style="font-size: 20px;"></i>
+                {% else %}
+                    <i class="far fa-heart" style="color: black; font-size: 20px;"></i>
+                {% endif %}
+            {% endif %}
+        </button>
+
+        <!-- اسم المنتج -->
+        <h3 class="product-title">
+            <a href="{% url 'product_detail' product.id %}">
+                {{ product.name }}
+            </a>
+        </h3>
+
+        <!-- سعر المنتج -->
+        <strong class="product-price">${{ product.price }}</strong>
+
+        <!-- أيقونة السلة -->
+        <span class="icon-cross"
+            data-product-id="{{ product.id }}"
+            style="cursor:pointer; background:white; border:1px solid black; width:50px; height:50px; display:inline-flex; align-items:center; justify-content:center;">
+            {% if product.id in cart_product_ids %}
+                <img src="{% static 'images/delete-cart-item-icon.svg' %}" class="cart-icon" style="width:35px;height:35px;" title="حذف من السلة">
+            {% else %}
+                <img src="{% static 'images/add-to-cart-icon.svg' %}" class="cart-icon" style="width:35px;height:35px;" title="أضف إلى السلة">
+            {% endif %}
+        </span>
+
+    </div>
+</div>
+{% empty %}
+<p class="text-center fw-bold">No featured products at the moment.</p>
+{% endfor %}
+
+
+			</div>
+			
+		</div>
+		
+	</div>
+	<!-- End Product Section -->
+
+	<!-- Start Why Choose Us Section -->
+	<div class="why-choose-section">
+		<div class="container">
+			<div class="row justify-content-between">
+				<div class="col-lg-6">
+					<h2 class="section-title">Why Choose Us</h2>
+					<p>Discover what sets us apart — from exceptional craftsmanship and curated collections to seamless
+						online shopping and outstanding customer support.</p>
+
+					<div class="row my-5">
+						<div class="col-6 col-md-6">
+							<div class="feature">
+								<div class="icon">
+									<img src="{% static 'images/truck.svg' %}" alt="Image" class="imf-fluid">
+								</div>
+								<h3>Fast &amp; Free Shipping</h3>
+								<p>Enjoy quick and reliable delivery — completely free. We make sure your furniture
+									arrives safely and on time.</p>
+							</div>
+						</div>
+
+						<div class="col-6 col-md-6">
+							<div class="feature">
+								<div class="icon">
+									<img src="{% static 'images/bag.svg' %}" alt="Image" class="imf-fluid">
+								</div>
+								<h3>Easy to Shop</h3>
+								<p>Browse with ease using our user-friendly website. Filter, compare, and find the
+									perfect pieces in just a few clicks.</p>
+							</div>
+						</div>
+
+						<div class="col-6 col-md-6">
+							<div class="feature">
+								<div class="icon">
+									<img src="{% static 'images/support.svg' %}" alt="Image" class="imf-fluid">
+								</div>
+								<h3>24/7 Support</h3>
+								<p>We’re here whenever you need us. Our customer service team is available 24/7 to
+									assist with any questions or issues.</p>
+							</div>
+						</div>
+
+						<div class="col-6 col-md-6">
+							<div class="feature">
+								<div class="icon">
+									<img src="{% static 'images/return.svg' %}" alt="Image" class="imf-fluid">
+								</div>
+								<h3>Hassle Free Returns</h3>
+								<p>Not satisfied? No problem. Enjoy easy and stress-free returns with our flexible
+									return policy.</p>
+							</div>
+						</div>
+
+					</div>
+				</div>
+
+				<div class="col-lg-5">
+					<div class="img-wrap">
+						<img src="{% static 'images/why-choose-us-img.jpg' %}" alt="Image" class="img-fluid">
+					</div>
+				</div>
+
+			</div>
+		</div>
+	</div>
+	<!-- End Why Choose Us Section -->
+
+	<!-- Start We Help Section -->
+	<div class="we-help-section">
+		<div class="container">
+			<div class="row justify-content-between">
+				<div class="col-lg-7 mb-5 mb-lg-0">
+					<div class="imgs-grid">
+						<div class="grid grid-1"><img src="{% static 'images/img-grid-1.jpg' %}" alt="Untree.co"></div>
+						<div class="grid grid-2"><img src="{% static 'images/img-grid-2.jpg' %}" alt="Untree.co"></div>
+						<div class="grid grid-3"><img src="{% static 'images/img-grid-3.jpg' %}" alt="Untree.co"></div>
+					</div>
+				</div>
+				<div class="col-lg-5 ps-lg-5">
+					<h2 class="section-title mb-4">We Help You to Shop Online</h2>
+					<p>We make furniture shopping simple and enjoyable. With intuitive browsing, secure checkout, and
+						helpful support, finding the perfect piece for your space has never been easier.</p>
+
+					<ul class="list-unstyled custom-list my-4">
+						<li>Quickly find what you’re looking for with organized categories and filters</li>
+						<li>Get your furniture delivered to your doorstep with reliable shipping services</li>
+						<li>Shop easily from any device — desktop, tablet, or mobile</li>
+						<li>Our friendly team is always ready to help you with your questions or orders</li>
+					</ul>
+					<p><a herf="#" class="btn">Explore</a></p>
+				</div>
+			</div>
+		</div>
+	</div>
+	<!-- End We Help Section -->
+
+
+	{% load static %}
+<script src="{% static 'js/cart-wishlist.js' %}"></script>
+
+
+{% endblock content %}

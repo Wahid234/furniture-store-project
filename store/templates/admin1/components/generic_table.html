@@ -1,0 +1,129 @@
+<!-- store\templates\admin\components\generic_table.html -->
+ {% load custom_tags %}
+<style>
+  div.dataTables_wrapper div.dataTables_filter {
+    text-align: end;
+  }
+  .table.dataTable thead th {
+    text-align: center !important;
+  }
+  table.dataTable thead > tr > th.sorting:after {
+    text-align: left !important;
+  }
+  .action-btn {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 1px;
+    transition: all 0.1s ease;
+    border: none;
+  }
+  .action-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    background: #0288d1;
+    color: white;
+  }
+  .btn-edit {
+    background: #0288d1;
+    color: white;
+  }
+  .btn-delete {
+    background-color: #c0392b;
+    color: white;
+  }
+  .btn-delete:hover {
+    background-color: #c0392b;
+    transform: scale(1.1);
+  }
+</style>
+<!-- <div style="background:#f0f0f0;padding:10px;">
+  <strong>القيم المُرسلة:</strong>
+  <pre>{{ data  }}</pre>
+</div>  -->
+<div class="block block-rounded">
+  <div class="block-header block-header-default">
+    <h3 class="block-title">
+      <i class="fas fa-list-alt me-2"></i> {{ title|default:'قائمة العناصر' }}
+    </h3>
+    <div class="block-options">
+      {% if add_url_name %}
+      <a href="{% url add_url_name %}" class="btn btn-sm btn-primary ms-3">
+        <i class="fa fa-plus me-1"></i> إضافة
+      </a>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="block-content">
+    {% if message %}
+    <div class="alert alert-{{ message_type|default:'success' }} alert-dismissible fade show" role="alert">
+      {{ message }}
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+    {% endif %}
+
+    <div class="table-responsive">
+      <div class="block-content block-content-full">
+        <table class="table table-hover table-striped table-vcenter table-bordered js-dataTable-buttons  dataTable no-footer dtr-inline" >
+          <thead>
+            <tr>
+              <th class="text-center" style="width: 50px;">#</th>
+              {% for col in columns %}
+              <th>{{ col.label }}</th>
+              {% endfor %}
+              {% if edit_url_name or delete_url_name %}
+              <th class="text-center" style="width: 100px;">الإجراءات</th>
+              {% endif %}
+            </tr>
+          </thead>
+        <tbody>
+          {% for status in data %}
+          <tr>
+            <th class="text-center" scope="row">{{ forloop.counter }}</th>
+            {% for col in columns %}
+            <td>{{ status|get_item:col.key }}</td>
+            {% endfor %}
+            {% if edit_url_name or delete_url_name %}
+            <td class="text-center">
+              <div class="btn-group">
+                {% if edit_url_name %}
+                <a href="{% url edit_url_name status.id %}" class="action-btn btn-edit" data-bs-toggle="tooltip" title="تعديل">
+                  <i class="fa fa-pencil-alt"></i>
+                </a>
+                {% endif %}
+                {% if delete_url_name %}
+                <form action="{% url delete_url_name status.id %}" method="post" style="display:inline;">
+                  {% csrf_token %}
+                  <button type="submit" class="action-btn btn-delete" data-bs-toggle="tooltip" title="حذف" onclick="return confirm('هل أنت متأكد من الحذف؟')">
+                    <i class="fa fa-trash"></i>
+                  </button>
+                </form>
+                {% endif %}
+              </div>
+            </td>
+            {% endif %}
+          </tr>
+          {% empty %}
+          <tr>
+            <td colspan="{{ columns|length|add:2 }}" class="text-center">لا توجد بيانات متاحة</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+
+        </table>
+      </div>
+
+    
+    </div>
+  </div>
+</div>
+
+{% load static %}
+<script>
+  const DATATABLES_LANG_URL = "{% static 'frontendapp/js/tables/ar.json' %}";
+  
+</script>

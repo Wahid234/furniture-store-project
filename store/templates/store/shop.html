@@ -1,0 +1,199 @@
+{% extends 'store/base.html' %}
+{% load static %}
+
+{% block content %}
+<style>
+	.rounded {
+		border-radius: 1.0rem !important;
+	}
+	.before-footer-section {
+    padding: 3rem 0 10rem 0 !important;
+}
+
+
+.mb-5 {
+    margin-bottom: 1rem !important;
+}
+</style>
+<div class="container">
+
+	<div class="row">
+		<div class="col-lg-2 mx-auto text-center intro-excerpt">
+			<h2 class="section-title">Furnitures</h2>
+		</div>
+	</div>
+</div>
+<div class="row">
+	<div class="col-md-3">
+		<div class="untree_co-section product-section before-footer-section">
+			<div class="container">
+				<div class="row">
+					<div class="mb-5">
+						<h5 class="mb-4  fw-bold border-bottom pb-2">Filter by Category</h5>
+						<ul class="nav flex-column shadow-sm bg-white rounded p-3">
+							<!-- All Categories -->
+							<li class="nav-item mb-2">
+								<a href="{% url 'shop' %}"
+									class="nav-link d-flex justify-content-between align-items-center rounded {% if not current_category %}btn btn-primary text-white fw-bold{% else %}text-dark{% endif %}">
+									<span><i class="fas fa-th-large me-2"></i>All Categories</span>
+								</a>
+							</li>
+
+							<!-- Dynamic Categories -->
+							{% for cat in categories %}
+							<li class="nav-item mb-2">
+								<a href="{% url 'shop' %}?category={{ cat.id }}"
+									class="nav-link d-flex justify-content-between align-items-center rounded {% if current_category and current_category.id == cat.id %}btn btn-primary text-white fw-bold{% else %}text-dark{% endif %}">
+									<span><i class="fas fa-angle-right me-2"></i>{{ cat.name }}</span>
+									<span class="badge bg-light text-muted border">{{ cat.product_set.count }}</span>
+								</a>
+							</li>
+							{% endfor %}
+						</ul>
+						<!-- Filter by Price -->
+						<h5 class="mt-5 mb-4 fw-bold border-bottom pb-2">Filter by Price</h5>
+						<form method="get" action="{% url 'shop' %}" class="shadow-sm bg-white rounded p-3">
+						<div class="mb-3">
+							<label for="min_price" class="form-label small">Min Price</label>
+							<input type="number" class="form-control" id="min_price" name="min_price" 
+								value="{{ request.GET.min_price|default:'' }}" placeholder="0">
+						</div>
+						<div class="mb-3">
+							<label for="max_price" class="form-label small">Max Price</label>
+							<input type="number" class="form-control" id="max_price" name="max_price" 
+								value="{{ request.GET.max_price|default:'' }}" placeholder="1000">
+						</div>
+						{% if current_category %}
+							<input type="hidden" name="category" value="{{ current_category.id }}">
+						{% endif %}
+						<button type="submit" class="btn btn-primary btn-sm w-100">Apply</button>
+						</form>
+	
+
+
+
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<!-- Main Products Section -->
+	<div class="col-md-9">
+		<div class="row">
+			<div class="untree_co-section product-section before-footer-section">
+				<div class="container">
+					<div class="row">
+						{% for product in page_obj %}
+						<div class="col-12 col-md-4 col-lg-3 mb-5">
+							<div class="product-item">
+								
+								<img src="{{ product.images.first.image.url }}" class="img-fluid product-thumbnail">
+								<!-- أيقونة القلب -->
+								<!-- أيقونة القلب -->
+								<button type="button"
+									class="wishlist-btn position-absolute"
+									data-product-id="{{ product.id }}"
+									style="top: 10px; right: 10px; z-index: 10; background: transparent; border: none; padding: 0;"
+									title="أضف إلى المفضلة">
+									
+									{% if request.user.is_authenticated %}
+										{% if product.id in wishlist_product_ids %}
+											<i class="fas fa-heart text-danger" style="font-size: 20px;"></i>
+										{% else %}
+											<i class="far fa-heart" style="color: black; font-size: 20px;"></i>
+										{% endif %}
+									{% endif %}
+								</button>
+
+								<h3 class="product-title">
+									<a href="{% url 'product_detail' product.id %}">
+										{{ product.name }}
+									</a>
+								</h3>
+								<strong class="product-price">${{ product.price }}</strong>
+
+
+								<span class="icon-cross"
+							data-product-id="{{ product.id }}"
+							style="cursor:pointer; background:white; border:1px solid black; width:50px; height:50px; display:inline-flex; align-items:center; justify-content:center;">
+							{% if product.id in cart_product_ids %}
+								<img src="{% static 'images/delete-cart-item-icon.svg' %}" class="cart-icon" style="width:35px;height:35px;" title="حذف من السلة">
+							{% else %}
+								<img src="{% static 'images/add-to-cart-icon.svg' %}" class="cart-icon" style="width:35px;height:35px;" title="أضف إلى السلة">
+							{% endif %}
+						</span>
+
+							
+							</div>
+						</div>
+						{% empty %}
+						<p class="text-center fw-bold ">There are no products currently available.</p>
+						{% endfor %}
+					</div>
+				</div>
+				<!-- Pagination -->
+				<!-- Pagination -->
+				<!-- Pagination -->
+				<div class="row">
+					<div class="col-md-12 d-flex justify-content-center mt-4">
+						<nav>
+							<ul class="pagination">
+								{% if page_obj.has_previous %}
+								<li class="page-item">
+									<a class="page-link" href="?page=1" aria-label="First">
+										<span aria-hidden="true">&laquo;&laquo;</span>
+									</a>
+								</li>
+								<li class="page-item">
+									<a class="page-link" href="?page={{ page_obj.previous_page_number }}"
+										aria-label="Previous">
+										<span aria-hidden="true">&laquo;</span>
+									</a>
+								</li>
+								{% else %}
+								<li class="page-item disabled"><span class="page-link">&laquo;&laquo;</span></li>
+								<li class="page-item disabled"><span class="page-link">&laquo;</span></li>
+								{% endif %}
+
+								{% for i in page_obj.paginator.page_range %}
+								{% if i >= page_obj.number|add:'-2' and i <= page_obj.number|add:'2' %} {% if
+									page_obj.number == i %} <li class="page-item active"><span class="page-link">{{ i
+										}}</span></li>
+									{% else %}
+									<li class="page-item"><a class="page-link" href="?page={{ i }}">{{ i }}</a></li>
+									{% endif %}
+									{% endif %}
+									{% endfor %}
+
+									{% if page_obj.has_next %}
+									<li class="page-item">
+										<a class="page-link" href="?page={{ page_obj.next_page_number }}"
+											aria-label="Next">
+											<span aria-hidden="true">&raquo;</span>
+										</a>
+									</li>
+									<li class="page-item">
+										<a class="page-link" href="?page={{ page_obj.paginator.num_pages }}"
+											aria-label="Last">
+											<span aria-hidden="true">&raquo;&raquo;</span>
+										</a>
+									</li>
+									{% else %}
+									<li class="page-item disabled"><span class="page-link">&raquo;</span></li>
+									<li class="page-item disabled"><span class="page-link">&raquo;&raquo;</span></li>
+									{% endif %}
+							</ul>
+						</nav>
+					</div>
+				</div>
+
+			</div>
+		</div>
+	</div>
+	{% load static %}
+<script src="{% static 'js/cart-wishlist.js' %}"></script>
+
+
+
+	{% endblock content %}

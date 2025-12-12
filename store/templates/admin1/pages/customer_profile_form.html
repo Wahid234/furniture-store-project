@@ -1,0 +1,19 @@
+{# store/templates/admin1/pages/customer_profile_form.html #}
+{% extends 'admin1/base.html' %}
+{% block content %}
+<div class="content">
+  <div class="block block-rounded">
+    <div class="block-header block-header-default">
+      <h3 class="block-title">{{ title }} <small></small></h3>
+    </div>
+    <div class="block-content">
+      <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="btn btn-primary mt-2">{{ submit_label }}</button>
+            <a href="{% url 'manage_customer_profiles' %}" class="btn btn-secondary mt-2">Cancel</a>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

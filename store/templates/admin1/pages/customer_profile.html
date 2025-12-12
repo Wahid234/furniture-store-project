@@ -1,0 +1,19 @@
+<!-- store\templates\admin\pages\customer_profile.html -->
+ {% extends 'admin1/base.html' %}
+{% load static %}
+
+{% block content %}
+ {% include 'admin1/components/generic_table.html' with
+    title=title
+    data=data
+    search_query=search_query
+    sort_field=sort_field
+    sort_order=sort_order
+    columns=columns
+    add_url_name=add_url_name
+    edit_url_name=edit_url_name
+    delete_url_name=delete_url_name
+    reset_url=reset_url
+%}
+
+{% endblock %}

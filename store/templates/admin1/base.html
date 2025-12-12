@@ -1,0 +1,55 @@
+{% load static %}
+<!-- store\templates\admin\base.html -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>{% block title %}Admin Dashboard{% endblock %}</title>
+	<meta name="author" content="pixelcave">
+    <meta name="robots" content="noindex, nofollow">
+	<!-- Open Graph Meta -->
+    <meta property="og:title">
+    <meta property="og:site_name" content="Codebase">
+    <meta property="og:description" >
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="">
+    <meta property="og:image" content="">
+
+    <link rel="shortcut icon" href="{% static 'admin/assets/media/favicons/favicon.png' %}">
+    <link rel="stylesheet" href="{% static 'admin/assets/css/codebase.min.css' %}">
+	    <!-- Bootstrap CSS -->
+    <!-- <link rel="stylesheet" href="{% static 'admin/assets/css/tables/bootstrap.min.css' %}"> -->
+
+    <!-- Font Awesome -->
+    <!-- <link rel="stylesheet" href="{% static 'admin/assets/css/tables/all.min.css' %}"> -->
+
+	<!-- jQuery -->
+    <!-- <script src="{% static 'admin/assets/js/tables/jquery-3.7.0.js' %}"></script> -->
+	
+    <!-- DataTables CSS -->
+    <!-- <link rel="stylesheet" href="{% static 'admin/assets/css/tables/dataTables.bootstrap5.min.css' %}"> -->
+    <!-- <link rel="stylesheet" href="{% static 'admin/assets/css/tables/buttons.bootstrap5.min.css' %}"> -->
+	    <!-- <link rel="stylesheet" href="{% static 'admin/assets/css/codebase.min.css' %}"> -->
+    <!-- <link rel="stylesheet" href="{% static 'admin/assets/css/codebase.css' %}"> -->
+
+    {% block extra_css %}{% endblock %}
+  </head>
+  <body>
+    <div id="page-container" class="sidebar-o enable-page-overlay side-scroll page-header-modern main-content-boxed">
+      {% include 'admin1/partials/sidebar.html' %}
+      {% include 'admin1/partials/header.html' %}
+
+      <main id="main-container">
+        {% block content %}{% endblock %}
+      </main>
+
+      {% include 'admin1/partials/footer.html' %}
+    </div>
+
+    {% include 'admin1/partials/scripts.html' %}
+    {% block extra_js %}
+	
+	{% endblock %}
+  </body>
+</html>

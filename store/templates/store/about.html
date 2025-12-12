@@ -1,0 +1,157 @@
+{% extends 'store/base.html' %}
+{% load static %}
+
+{% block content %}
+	<!-- Start Hero Section -->
+	<div class="hero">
+		<div class="container">
+			<div class="row justify-content-between">
+				<div class="col-lg-5">
+					<div class="intro-excerpt">
+						<h1>About Us</h1>
+						<p class="mb-4">Donec vitae odio quis nisl dapibus malesuada. Nullam ac aliquet velit. Aliquam
+							vulputate velit imperdiet dolor tempor tristique.</p>
+						<p><a href="" class="btn btn-secondary me-2">Shop Now</a><a href="#"
+								class="btn btn-white-outline">Explore</a></p>
+					</div>
+				</div>
+				<div class="col-lg-7">
+					<div class="hero-img-wrap">
+						<img src="{% static 'images/couch.png' %}" class="img-fluid">
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<!-- End Hero Section -->
+
+
+	<!-- Start Why Choose Us Section -->
+	<div class="why-choose-section">
+		<div class="container">
+			<div class="row justify-content-between">
+				<div class="col-lg-6">
+					<h2 class="section-title">Why Choose Us</h2>
+					<p>Discover what sets us apart — from exceptional craftsmanship and curated collections to seamless
+						online shopping and outstanding customer support.</p>
+
+					<div class="row my-5">
+						<div class="col-6 col-md-6">
+							<div class="feature">
+								<div class="icon">
+									<img src="{% static 'images/truck.svg' %}" alt="Image" class="imf-fluid">
+								</div>
+								<h3>Fast &amp; Free Shipping</h3>
+								<p>Enjoy quick and reliable delivery — completely free. We make sure your furniture
+									arrives safely and on time.</p>
+							</div>
+						</div>
+
+						<div class="col-6 col-md-6">
+							<div class="feature">
+								<div class="icon">
+									<img src="{% static 'images/bag.svg' %}" alt="Image" class="imf-fluid">
+								</div>
+								<h3>Easy to Shop</h3>
+								<p>Browse with ease using our user-friendly website. Filter, compare, and find the
+									perfect pieces in just a few clicks.</p>
+							</div>
+						</div>
+
+						<div class="col-6 col-md-6">
+							<div class="feature">
+								<div class="icon">
+									<img src="{% static 'images/support.svg' %}" alt="Image" class="imf-fluid">
+								</div>
+								<h3>24/7 Support</h3>
+								<p>We’re here whenever you need us. Our customer service team is available 24/7 to
+									assist with any questions or issues.</p>
+							</div>
+						</div>
+
+						<div class="col-6 col-md-6">
+							<div class="feature">
+								<div class="icon">
+									<img src="{% static 'images/return.svg' %}" alt="Image" class="imf-fluid">
+								</div>
+								<h3>Hassle Free Returns</h3>
+								<p>Not satisfied? No problem. Enjoy easy and stress-free returns with our flexible
+									return policy.</p>
+							</div>
+						</div>
+
+					</div>
+				</div>
+
+				<div class="col-lg-5">
+					<div class="img-wrap">
+						<img src="{% static 'images/why-choose-us-img.jpg' %}" alt="Image" class="img-fluid">
+					</div>
+				</div>
+
+			</div>
+		</div>
+	</div>
+	<!-- End Why Choose Us Section -->
+	<!-- Start About Section -->
+	<div class="untree_co-section">
+	  <div class="container">
+		<div class="row mb-5">
+			<div class="col-lg-6 mx-auto text-center">
+				<h2 class="section-title">About Our Store</h2>
+				<p class="mb-4">We blend timeless craftsmanship with modern convenience to bring you premium-quality furniture, delivered to your door. Discover comfort, style, and functionality — all in one place.</p>
+			</div>
+		</div>
+
+		<div class="row">
+
+			<!-- Start Column 1 -->
+			<div class="col-12 col-md-6 col-lg-3 mb-5 mb-md-0">
+				<img src="{% static 'images/return.svg' %}" class="img-fluid mb-4" alt="Quality Materials">
+				<h3><a href="#"><span>Premium</span> Materials</a></h3>
+				<span class="d-block position mb-3">Built to Last</span>
+				<p>Our products are made from carefully selected materials that ensure durability, comfort, and a modern aesthetic.</p>
+				<p class="mb-0"><a href="#" class="more dark">Explore More <span class="icon-arrow_forward"></span></a></p>
+			</div>
+			<!-- End Column 1 -->
+
+			<!-- Start Column 2 -->
+			<div class="col-12 col-md-6 col-lg-3 mb-5 mb-md-0">
+				<img src="{% static 'images/bag.svg' %}" class="img-fluid mb-4" alt="Smart Shopping">
+				<h3><a href="#"><span>Smart</span> Shopping</a></h3>
+				<span class="d-block position mb-3">User-Friendly</span>
+				<p>Enjoy a seamless shopping experience with intuitive navigation, personalized recommendations, and secure checkout.</p>
+				<p class="mb-0"><a href="#" class="more dark">Learn More <span class="icon-arrow_forward"></span></a></p>
+			</div>
+			<!-- End Column 2 -->
+
+			<!-- Start Column 3 -->
+			<div class="col-12 col-md-6 col-lg-3 mb-5 mb-md-0">
+				<img src="{% static 'images/truck.svg' %}" class="img-fluid mb-4" alt="Fast Delivery">
+				<h3><a href="#"><span>Fast</span> Delivery</a></h3>
+				<span class="d-block position mb-3">Right to Your Door</span>
+				<p>We partner with trusted logistics to ensure your furniture arrives quickly, safely, and hassle-free.</p>
+				<p class="mb-0"><a href="#" class="more dark">Delivery Info <span class="icon-arrow_forward"></span></a></p>
+			</div>
+			<!-- End Column 3 -->
+
+			<!-- Start Column 4 -->
+			<div class="col-12 col-md-6 col-lg-3 mb-5 mb-md-0">
+				<img src="{% static 'images/support.svg' %}" class="img-fluid mb-4"  alt="Customer Support">
+				<h3><a href="#"><span>Reliable</span> Support</a></h3>
+				<span class="d-block position mb-3">Here When You Need Us</span>
+				<p>Our friendly support team is available 24/7 to assist with your questions, orders, or returns.</p>
+				<p class="mb-0"><a href="#" class="more dark">Contact Us <span class="icon-arrow_forward"></span></a></p>
+			</div>
+			<!-- End Column 4 -->
+
+		</div>
+	</div>
+</div>
+<!-- End About Section -->
+
+
+
+
+
+{% endblock content %}
